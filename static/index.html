@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GANTAL STORE — Moda Masculina Premium</title>
-  <meta name="description" content="Camisas premium para hombres: Busa Pima, Lino y Labradas. Gantal Store.">
+  <meta name="description" content="Camisas premium para hombres: Busa Pima, Lino, Rayas, Labradas, Cuadros, Franela y Jean. Gantal Store.">
   <!-- Favicon / Logo del tab -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/favicon.svg">
@@ -28,9 +28,13 @@
       <a href="#" class="logo" onclick="showAll()">GANTAL STORE</a>
       <nav class="nav-links" id="nav-links">
         <a href="#" onclick="filterCategory(null)" class="nav-link active" data-cat="all">Catálogo</a>
-        <a href="#" onclick="filterCategory('camisas-sport')" class="nav-link" data-cat="camisas-sport">Camisas Sport</a>
-        <a href="#" onclick="filterCategory('camisas-lino')" class="nav-link" data-cat="camisas-lino">Camisas Lino</a>
-        <a href="#" onclick="filterCategory('camisas-labradas')" class="nav-link" data-cat="camisas-labradas">Camisas Labradas</a>
+        <a href="#" onclick="filterCategory('camisas-sport')" class="nav-link" data-cat="camisas-sport">Sport</a>
+        <a href="#" onclick="filterCategory('camisas-lino')" class="nav-link" data-cat="camisas-lino">Lino</a>
+        <a href="#" onclick="filterCategory('camisas-labradas')" class="nav-link" data-cat="camisas-labradas">Rayas</a>
+        <a href="#" onclick="filterCategory('camisas-rombo')" class="nav-link" data-cat="camisas-rombo">Labradas</a>
+        <a href="#" onclick="filterCategory('camisas-cuadros')" class="nav-link" data-cat="camisas-cuadros">Cuadros</a>
+        <a href="#" onclick="filterCategory('camisas-franela')" class="nav-link" data-cat="camisas-franela">Franela</a>
+        <a href="#" onclick="filterCategory('camisas-jean')" class="nav-link" data-cat="camisas-jean">Jean</a>
       </nav>
       <div class="nav-right">
         <a href="https://wa.me/51920994032" target="_blank" class="wa-nav-btn" aria-label="WhatsApp">
@@ -53,7 +57,11 @@
     <a href="#" onclick="filterCategory(null); closeMobileMenu()" class="mob-link">Catálogo</a>
     <a href="#" onclick="filterCategory('camisas-sport'); closeMobileMenu()" class="mob-link">Camisas Sport</a>
     <a href="#" onclick="filterCategory('camisas-lino'); closeMobileMenu()" class="mob-link">Camisas Lino</a>
-    <a href="#" onclick="filterCategory('camisas-labradas'); closeMobileMenu()" class="mob-link">Camisas Labradas</a>
+    <a href="#" onclick="filterCategory('camisas-labradas'); closeMobileMenu()" class="mob-link">Camisas a Rayas</a>
+    <a href="#" onclick="filterCategory('camisas-rombo'); closeMobileMenu()" class="mob-link">Labradas Micro Rombo</a>
+    <a href="#" onclick="filterCategory('camisas-cuadros'); closeMobileMenu()" class="mob-link">Cuadros</a>
+    <a href="#" onclick="filterCategory('camisas-franela'); closeMobileMenu()" class="mob-link">Franela a Cuadros</a>
+    <a href="#" onclick="filterCategory('camisas-jean'); closeMobileMenu()" class="mob-link">Jean</a>
   </div>
 
   <!-- ── HERO ──────────────────────────────────── -->
@@ -79,7 +87,7 @@
     <div class="stat-sep"></div>
     <div class="stat"><strong>+20</strong><span>Colores</span></div>
     <div class="stat-sep"></div>
-    <div class="stat"><strong>3</strong><span>Líneas Exclusivas</span></div>
+    <div class="stat"><strong>7</strong><span>Líneas Exclusivas</span></div>
     <div class="stat-sep"></div>
     <div class="stat"><strong>✓</strong><span>Envío a todo el Perú</span></div>
   </div>
@@ -92,19 +100,35 @@
       <div class="tabs" id="tabs">
         <button class="tab active" data-cat="all" onclick="filterCategory(null)">
           Todos
-          <span class="tab-count" id="count-all"></span>
+          <span class="tab-count"></span>
         </button>
         <button class="tab" data-cat="camisas-sport" onclick="filterCategory('camisas-sport')">
           Camisas Sport
-          <span class="tab-count" id="count-sport"></span>
+          <span class="tab-count"></span>
         </button>
         <button class="tab" data-cat="camisas-lino" onclick="filterCategory('camisas-lino')">
           Camisas Lino
-          <span class="tab-count" id="count-lino"></span>
+          <span class="tab-count"></span>
         </button>
         <button class="tab" data-cat="camisas-labradas" onclick="filterCategory('camisas-labradas')">
-          Camisas Labradas
-          <span class="tab-count" id="count-labradas"></span>
+          Camisas a Rayas
+          <span class="tab-count"></span>
+        </button>
+        <button class="tab" data-cat="camisas-rombo" onclick="filterCategory('camisas-rombo')">
+          Labradas Micro Rombo
+          <span class="tab-count"></span>
+        </button>
+        <button class="tab" data-cat="camisas-cuadros" onclick="filterCategory('camisas-cuadros')">
+          Cuadros
+          <span class="tab-count"></span>
+        </button>
+        <button class="tab" data-cat="camisas-franela" onclick="filterCategory('camisas-franela')">
+          Franela a Cuadros
+          <span class="tab-count"></span>
+        </button>
+        <button class="tab" data-cat="camisas-jean" onclick="filterCategory('camisas-jean')">
+          Jean
+          <span class="tab-count"></span>
         </button>
       </div>
     </div>
@@ -130,7 +154,7 @@
     <div class="modal" id="modal" onclick="event.stopPropagation()">
       <button class="modal-close" onclick="closeModal()">✕</button>
       <div class="modal-img-wrap">
-        <img src="" alt="" id="modal-img" />
+        <img src="" alt="" id="modal-img" onclick="openZoom()" />
         <button class="zoom-btn" onclick="openZoom()" aria-label="Ampliar imagen">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
@@ -228,7 +252,7 @@
       <div class="feature">
         <div class="feature-icon">🧵</div>
         <h4>Calidad Premium</h4>
-        <p>Telas seleccionadas: Busa Pima, Lino 100% y tejidos labrados artesanales.</p>
+        <p>Telas seleccionadas: Busa Pima, Lino 100%, tejidos labrados, franela y jean.</p>
       </div>
       <div class="feature">
         <div class="feature-icon">📦</div>
@@ -264,7 +288,11 @@
         <h5>Categorías</h5>
         <a href="#" onclick="filterCategory('camisas-sport'); scrollToProducts()">Camisas Sport</a>
         <a href="#" onclick="filterCategory('camisas-lino'); scrollToProducts()">Camisas de Lino</a>
-        <a href="#" onclick="filterCategory('camisas-labradas'); scrollToProducts()">Camisas Labradas</a>
+        <a href="#" onclick="filterCategory('camisas-labradas'); scrollToProducts()">Camisas a Rayas</a>
+        <a href="#" onclick="filterCategory('camisas-rombo'); scrollToProducts()">Labradas Micro Rombo</a>
+        <a href="#" onclick="filterCategory('camisas-cuadros'); scrollToProducts()">Cuadros</a>
+        <a href="#" onclick="filterCategory('camisas-franela'); scrollToProducts()">Franela a Cuadros</a>
+        <a href="#" onclick="filterCategory('camisas-jean'); scrollToProducts()">Jean</a>
       </div>
       <div class="footer-links">
         <h5>Contacto</h5>

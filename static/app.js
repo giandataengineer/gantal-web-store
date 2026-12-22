@@ -36,11 +36,10 @@ function closeMobileMenu() {
 
 /* ── Counts ─────────────────────────────────────────────── */
 function updateCounts() {
-  const n = cat => PRODUCTS.filter(p => p.category === cat).length;
-  document.getElementById('count-all').textContent      = PRODUCTS.length;
-  document.getElementById('count-sport').textContent    = n('camisas-sport');
-  document.getElementById('count-lino').textContent     = n('camisas-lino');
-  document.getElementById('count-labradas').textContent = n('camisas-labradas');
+  document.querySelectorAll('.tab').forEach(t => {
+    const cat = t.dataset.cat;
+    t.querySelector('.tab-count').textContent = PRODUCTS.filter(p => cat === 'all' || p.category === cat).length;
+  });
 }
 
 /* ── Filter ─────────────────────────────────────────────── */
@@ -55,7 +54,11 @@ function filterCategory(cat) {
     null:               ['Toda la Colección',   'Elige tu camisa perfecta'],
     'camisas-sport':    ['Camisas Sport',        'Busa Pima — Desde S/ 48'],
     'camisas-lino':     ['Camisas de Lino',      'Lino Premium — Desde S/ 65'],
-    'camisas-labradas': ['Camisas Labradas',     'Tejido Artesanal — Desde S/ 50'],
+    'camisas-labradas': ['Camisas a Rayas',      'Labradas a rayas y 2 mil rayas — Desde S/ 50'],
+    'camisas-rombo':    ['Labradas Micro Rombo', 'Textura de rombo, sin rayas — Precio a consultar'],
+    'camisas-cuadros':  ['Camisas a Cuadros',    'Precio a consultar'],
+    'camisas-franela':  ['Franela a Cuadros',    'Precio a consultar'],
+    'camisas-jean':     ['Camisas Jean',         'Precio a consultar'],
   };
   const [title, sub] = info[cat] || info[null];
   document.getElementById('catalog-title').textContent    = title;
@@ -71,12 +74,16 @@ function catLabel(cat) {
   return {
     'camisas-sport':    'Sport · Busa Pima',
     'camisas-lino':     'Lino Premium',
-    'camisas-labradas': 'Labrada Artesanal',
+    'camisas-labradas': 'A Rayas',
+    'camisas-rombo':    'Labrada Micro Rombo',
+    'camisas-cuadros':  'Cuadros',
+    'camisas-franela':  'Franela a Cuadros',
+    'camisas-jean':     'Jean',
   }[cat] || cat;
 }
 
 /* ── Base price (S/M/L) for display ─────────────────────── */
-function basePrice(p) { return p.priceBySize.S; }
+function desde(p) { return (p.priceBySize.S == null ? '' : 'Desde ') + precioTexto(p.priceBySize.S); }
 
 /* ── Encode image path (handle spaces) ─────────────────── */
 function enc(path) {
@@ -94,10 +101,8 @@ function renderProducts(products) {
   grid.innerHTML = products.map((p, i) => {
     const img1 = enc(p.images[0]);
     const img2 = enc(p.images[1] || p.images[0]);
-    const price = basePrice(p);
-    const hasXLsurcharge = p.priceBySize.XL > price;
     return `
-    <article class="product-card" onclick="openModal('${p.id}')" style="animation-delay:${i*0.04}s">
+    <article class="product-card" onclick="openModal('${p.id}')" style="animation-delay:${Math.min(i, 12)*0.04}s">
       <div class="card-img-wrap">
         <img class="card-img"   src="${img1}" alt="${p.name}" loading="lazy" />
         <img class="card-img-2" src="${img2}" alt="${p.name} — vista 2" loading="lazy" />
@@ -109,7 +114,7 @@ function renderProducts(products) {
         <p class="card-cat-badge">${catLabel(p.category)}</p>
         <p class="card-name">${p.name}</p>
         <div class="card-meta">
-          <span class="card-price">Desde S/ ${price}</span>
+          <span class="card-price">${desde(p)}</span>
           <span class="card-sizes">S · M · L · XL · XXL</span>
         </div>
         <button class="card-add-mobile" onclick="event.stopPropagation();openModal('${p.id}')">Agregar al carrito</button>
@@ -129,7 +134,7 @@ function openModal(id) {
   mainImg.alt = selectedProduct.name;
   document.getElementById('modal-cat').textContent   = catLabel(selectedProduct.category);
   document.getElementById('modal-name').textContent  = selectedProduct.name;
-  document.getElementById('modal-price').textContent = `Desde S/ ${basePrice(selectedProduct)}`;
+  document.getElementById('modal-price').textContent = desde(selectedProduct);
   // Separar descripción de "Corte: Slim Fit" para mostrarlo destacado
   const rawDesc = selectedProduct.description;
   const corteMatch = rawDesc.match(/Corte:\s*(Slim Fit)/i);
@@ -182,12 +187,12 @@ function selectSize(size) {
   document.querySelectorAll('.size-btn').forEach(b =>
     b.classList.toggle('selected', b.textContent === size));
 
-  const price = selectedProduct.priceBySize[size];
-  document.getElementById('modal-price').textContent = `S/ ${price}`;
+  const price = precioTexto(selectedProduct.priceBySize[size]);
+  document.getElementById('modal-price').textContent = price;
 
   const btn = document.getElementById('btn-add-cart');
   btn.disabled    = false;
-  btn.textContent = `Agregar — Talla ${size} · S/ ${price}`;
+  btn.textContent = `Agregar — Talla ${size} · ${price}`;
 }
 
 /* ── Add to cart ────────────────────────────────────────── */
@@ -208,7 +213,7 @@ function addToCart() {
     });
   }
   saveCart(); renderCart(); closeModal();
-  showToast(`✓ ${selectedProduct.name} (Talla ${selectedSize} · S/ ${price}) agregado`);
+  showToast(`✓ ${selectedProduct.name} (Talla ${selectedSize} · ${precioTexto(price)}) agregado`);
   const badge = document.getElementById('cart-count');
   badge.classList.add('bump');
   setTimeout(() => badge.classList.remove('bump'), 300);
@@ -224,7 +229,6 @@ function saveCart() { localStorage.setItem('gantal_cart', JSON.stringify(cart));
 /* ── Render cart ────────────────────────────────────────── */
 function renderCart() {
   const count  = cart.reduce((a, i) => a + i.qty, 0);
-  const total  = cart.reduce((a, i) => a + i.price * i.qty, 0);
   document.getElementById('cart-count').textContent = count;
 
   const itemsEl  = document.getElementById('cart-items');
@@ -251,12 +255,12 @@ function renderCart() {
       <div class="cart-item-info">
         <p class="cart-item-name">${item.name}</p>
         <p class="cart-item-size">Talla: ${item.size} · Cant: ${item.qty}</p>
-        <p class="cart-item-price">S/ ${item.price * item.qty}</p>
+        <p class="cart-item-price">${precioTexto(item.price, item.qty)}</p>
       </div>
       <button class="cart-item-remove" onclick="removeFromCart('${item.id}','${item.size}')" title="Eliminar">✕</button>
     </div>`).join('');
 
-  document.getElementById('cart-total-price').textContent = `S/ ${total}`;
+  document.getElementById('cart-total-price').textContent = totalTexto(cart);
   footerEl.style.display = 'flex';
 }
 
@@ -334,11 +338,10 @@ async function orderImage(items) {
 }
 
 function orderMessage(items, datos, pedido) {
-  const total = pedido ? pedido.total : items.reduce((a, i) => a + i.price * i.qty, 0);
   let msg = `🛍️ *${pedido ? `Pedido ${pedido.numero}` : 'Nuevo pedido'} · Gantal Store*\n`;
   msg += `Hola, soy *${datos.nombre}* y quiero:\n\n`;
-  items.forEach(i => { msg += `👔 ${i.name} · Talla ${i.size} · x${i.qty} · S/ ${i.price * i.qty}\n`; });
-  msg += `\n💰 *Total: S/ ${total}*\n`;
+  items.forEach(i => { msg += `👔 ${i.name} · Talla ${i.size} · x${i.qty} · ${precioTexto(i.price, i.qty)}\n`; });
+  msg += `\n💰 *Total: ${totalTexto(items, pedido?.total)}*\n`;
   if (pedido) {
     msg += `\n📸 Fotos y estado del pedido:\n${pedido.enlace}`;
   } else {

@@ -128,7 +128,7 @@ img { display: block; max-width: 100%; }
 }
 .nav-links {
   display: flex;
-  gap: 32px;
+  gap: clamp(12px, 2vw, 32px);
   flex: 1;
   justify-content: center;
 }
@@ -549,7 +549,8 @@ img { display: block; max-width: 100%; }
   opacity: 0;
   transition: opacity .4s var(--ease);
 }
-.product-card:hover .card-img-2 { opacity: 1; }
+/* Solo con ratón: en iPhone el primer toque se quedaba en el hover y no abría la camisa */
+@media (hover: hover) { .product-card:hover .card-img-2 { opacity: 1; } }
 
 /* Overlay button (desktop hover) */
 .card-overlay {
@@ -694,6 +695,7 @@ img { display: block; max-width: 100%; }
   transition: transform .4s var(--ease);
 }
 .modal-img-wrap:hover img { transform: scale(1.03); }
+#modal-img { cursor: zoom-in; }
 
 /* Zoom button (lupa) */
 .zoom-btn {
