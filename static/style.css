@@ -1094,6 +1094,49 @@ img { display: block; max-width: 100%; }
   box-shadow: 0 6px 20px rgba(37,211,102,.4);
 }
 
+
+/* ── PEDIDO (pasos dentro del carrito) ────────────────── */
+.btn-order {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 10px 15px;
+  font-size: .92rem; font-weight: 600;
+  border-radius: 6px;
+  transition: background .2s, transform .2s;
+}
+.btn-order { background: var(--text); color: var(--bg); }
+.btn-order:hover { background: var(--accent); transform: translateY(-1px); }
+.btn-order[disabled] { opacity: .6; cursor: wait; transform: none; }
+
+.cart-drawer :is(.order-form, .order-done) { display: none; }
+.cart-drawer:not([data-paso="carrito"]) .cart-items,
+.cart-drawer:not([data-paso="carrito"]) .solo-carrito,
+.cart-drawer:not([data-paso="datos"]) .solo-datos,
+.cart-drawer[data-paso="listo"] .cart-footer { display: none !important; }
+.cart-drawer[data-paso="datos"] .order-form,
+.cart-drawer[data-paso="listo"] .order-done {
+  flex: 1; min-height: 0;
+  overflow-y: auto;
+  padding: 18px 24px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.order-fields { display: flex; flex-direction: column; gap: 14px; }
+.order-fields label { display: flex; flex-direction: column; gap: 5px; font-size: .78rem; font-weight: 500; color: var(--text2); }
+.order-fields input {
+  font: inherit; font-size: 16px; /* menos de 16px hace zoom en iPhone */
+  padding: 12px 14px;
+  color: var(--text); background: var(--bg);
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+}
+.order-fields input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.order-back { align-self: flex-start; font-size: .8rem; color: var(--text2); text-decoration: underline; text-underline-offset: 3px; }
+.order-error { color: #dc2626; font-size: .85rem; }
+.order-error:empty { display: none; }
+
+.order-done { text-align: center; }
+.order-done h4 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-top: 28px; }
+.order-done .order-back { align-self: center; }
+
 /* ── FEATURES ─────────────────────────────────────────── */
 .features {
   background: var(--feat-bg);
