@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateCounts();
   renderProducts(PRODUCTS);
   renderCart();
+  revelar('.feature');
 });
 
 /* ── Navbar scroll ──────────────────────────────────────── */
@@ -40,6 +41,22 @@ function updateCounts() {
     const cat = t.dataset.cat;
     t.querySelector('.tab-count').textContent = PRODUCTS.filter(p => cat === 'all' || p.category === cat).length;
   });
+}
+
+/* ── Movimiento ─────────────────────────────────────────── */
+const SIN_MOVIMIENTO = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let filterTimer;
+// Solo se oculta lo que el observador va a mostrar: sin él, todo queda visible
+const vigia = !SIN_MOVIMIENTO && 'IntersectionObserver' in window && new IntersectionObserver(entries => {
+  entries.filter(e => e.isIntersecting).forEach(({ target }, i) => {
+    vigia.unobserve(target);
+    target.style.animationDelay = `${Math.min(i, 8) * 0.07}s`;
+    target.classList.replace('espera', 'entra');
+  });
+}, { rootMargin: '0px 0px -6% 0px' });
+function revelar(selector) {
+  if (!vigia) return;
+  document.querySelectorAll(selector).forEach(el => { el.classList.add('espera'); vigia.observe(el); });
 }
 
 /* ── Filter ─────────────────────────────────────────────── */
@@ -63,7 +80,13 @@ function filterCategory(cat) {
   const [title, sub] = info[cat] || info[null];
   document.getElementById('catalog-title').textContent    = title;
   document.getElementById('catalog-subtitle').textContent = sub;
-  renderProducts(cat ? PRODUCTS.filter(p => p.category === cat) : PRODUCTS);
+  const grid = document.getElementById('product-grid');
+  grid.classList.add('saliendo');
+  clearTimeout(filterTimer);
+  filterTimer = setTimeout(() => {
+    grid.classList.remove('saliendo');
+    renderProducts(cat ? PRODUCTS.filter(p => p.category === cat) : PRODUCTS);
+  }, SIN_MOVIMIENTO ? 0 : 180);
 }
 
 function showAll()          { filterCategory(null); }
@@ -98,11 +121,11 @@ function renderProducts(products) {
     return;
   }
   // Filter out tabla-medidas from card display (it's only for the modal)
-  grid.innerHTML = products.map((p, i) => {
+  grid.innerHTML = products.map(p => {
     const img1 = enc(p.images[0]);
-    const img2 = enc(p.images[1] || p.images[0]);
+    const img2 = enc(p.images[1] === TABLA ? p.images[0] : p.images[1]);
     return `
-    <article class="product-card" onclick="openModal('${p.id}')" style="animation-delay:${Math.min(i, 12)*0.04}s">
+    <article class="product-card" onclick="openModal('${p.id}')">
       <div class="card-img-wrap">
         <img class="card-img"   src="${img1}" alt="${p.name}" loading="lazy" />
         <img class="card-img-2" src="${img2}" alt="${p.name} — vista 2" loading="lazy" />
@@ -121,6 +144,7 @@ function renderProducts(products) {
       </div>
     </article>`;
   }).join('');
+  revelar('.product-card');
 }
 
 /* ── Modal ──────────────────────────────────────────────── */
@@ -168,7 +192,9 @@ function openModal(id) {
 function switchModalImg(idx, productId) {
   const p = PRODUCTS.find(p => p.id === productId);
   if (!p) return;
-  document.getElementById('modal-img').src = enc(p.images[idx]);
+  const img = document.getElementById('modal-img');
+  img.src = enc(p.images[idx]);
+  if (!SIN_MOVIMIENTO) img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
   document.querySelectorAll('.modal-thumb').forEach((t, i) =>
     t.classList.toggle('active', i === idx));
   zoomImgIndex = idx; // keep zoom in sync
@@ -213,7 +239,7 @@ function addToCart() {
     });
   }
   saveCart(); renderCart(); closeModal();
-  showToast(`✓ ${selectedProduct.name} (Talla ${selectedSize} · ${precioTexto(price)}) agregado`);
+  showToast(`${selectedProduct.name} (Talla ${selectedSize} · ${precioTexto(price)}) agregado`);
   const badge = document.getElementById('cart-count');
   badge.classList.add('bump');
   setTimeout(() => badge.classList.remove('bump'), 300);
@@ -257,7 +283,7 @@ function renderCart() {
         <p class="cart-item-size">Talla: ${item.size} · Cant: ${item.qty}</p>
         <p class="cart-item-price">${precioTexto(item.price, item.qty)}</p>
       </div>
-      <button class="cart-item-remove" onclick="removeFromCart('${item.id}','${item.size}')" title="Eliminar">✕</button>
+      <button class="cart-item-remove" onclick="removeFromCart('${item.id}','${item.size}')" title="Eliminar" aria-label="Eliminar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>`).join('');
 
   document.getElementById('cart-total-price').textContent = totalTexto(cart);
@@ -277,7 +303,7 @@ function closeCart() {
   document.body.style.overflow = '';
 }
 
-/* ── Pedido: carrito → datos → WhatsApp ─────────────────── */
+/* ── Pedido: carrito, datos y WhatsApp ─────────────────── */
 const waUrl = texto => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(texto)}`;
 
 function setPaso(paso) { document.getElementById('cart-drawer').dataset.paso = paso; }
@@ -291,7 +317,7 @@ function startCheckout() {
 
 function chatWhatsApp() {
   const lineas = cart.map(i => `• ${i.name} (talla ${i.size})`).join('\n');
-  window.open(waUrl(`¡Hola, Gantal Store! 👋 Tengo una consulta sobre:\n${lineas}`), '_blank');
+  window.open(waUrl(`¡Hola, Gantal Store! Tengo una consulta sobre:\n${lineas}`), '_blank');
 }
 
 function loadImage(src) {
@@ -308,7 +334,7 @@ async function orderImage(items) {
   const MAX_BYTES = 300 * 1024;
   const cols = Math.min(items.length, Math.ceil(Math.sqrt(items.length)));
   const rows = Math.ceil(items.length / cols);
-  const w = Math.floor(1000 / Math.max(cols, 2)), photoH = Math.round(w * 1.2), h = photoH + 64;
+  const w = Math.floor(1000 / Math.max(cols, 2)), photoH = Math.round(w * 4 / 3), h = photoH + 64;
   const canvas = document.createElement('canvas');
   canvas.width = w * cols; canvas.height = h * rows;
   const ctx = canvas.getContext('2d');
@@ -338,14 +364,14 @@ async function orderImage(items) {
 }
 
 function orderMessage(items, datos, pedido) {
-  let msg = `🛍️ *${pedido ? `Pedido ${pedido.numero}` : 'Nuevo pedido'} · Gantal Store*\n`;
+  let msg = `*${pedido ? `Pedido ${pedido.numero}` : 'Nuevo pedido'} · Gantal Store*\n`;
   msg += `Hola, soy *${datos.nombre}* y quiero:\n\n`;
-  items.forEach(i => { msg += `👔 ${i.name} · Talla ${i.size} · x${i.qty} · ${precioTexto(i.price, i.qty)}\n`; });
-  msg += `\n💰 *Total: ${totalTexto(items, pedido?.total)}*\n`;
+  items.forEach(i => { msg += `- ${i.name} · Talla ${i.size} · x${i.qty} · ${precioTexto(i.price, i.qty)}\n`; });
+  msg += `\n*Total: ${totalTexto(items, pedido?.total)}*\n`;
   if (pedido) {
-    msg += `\n📸 Fotos y estado del pedido:\n${pedido.enlace}`;
+    msg += `\nFotos y estado del pedido:\n${pedido.enlace}`;
   } else {
-    msg += `📍 ${datos.direccion}, ${datos.distrito}${datos.referencia ? ` (${datos.referencia})` : ''}\n📱 ${datos.celular}`;
+    msg += `Entrega: ${datos.direccion}, ${datos.distrito}${datos.referencia ? ` (${datos.referencia})` : ''}\nCelular: ${datos.celular}`;
   }
   return msg;
 }
@@ -535,7 +561,8 @@ let toastTimer;
 function showToast(msg) {
   let t = document.querySelector('.toast');
   if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
-  t.textContent = msg;
+  t.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span></span>';
+  t.lastChild.textContent = msg;
   t.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove('show'), 3500);

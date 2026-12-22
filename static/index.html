@@ -19,6 +19,19 @@
 </head>
 <body>
 
+  <!-- ── ICONOS (línea, heredan el color del texto) ── -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-izq" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-der" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-regla" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></symbol>
+    <symbol id="i-camisa" viewBox="0 0 24 24"><path d="M8 3 3 6v5h3v10h12V11h3V6l-5-3-4 4zM12 7v14"/></symbol>
+    <symbol id="i-envio" viewBox="0 0 24 24"><path d="M2 5h12v12H2zM14 9h4l4 4v4h-8z"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12zM8.5 10.5h7M8.5 13.5h4.5"/></symbol>
+    <symbol id="i-cambio" viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 14-4.5L21 9M21 4v5h-5M20 13a8 8 0 0 1-14 4.5L3 15M3 20v-5h5"/></symbol>
+  </svg>
+
   <!-- ── NAVBAR ────────────────────────────────── -->
   <header class="navbar" id="navbar">
     <div class="nav-inner">
@@ -67,7 +80,7 @@
   <!-- ── HERO ──────────────────────────────────── -->
   <section class="hero" id="hero">
     <div class="hero-content">
-      <p class="hero-eyebrow">Nueva Colección 2025</p>
+      <p class="hero-eyebrow">Nueva Colección 2026</p>
       <h1 class="hero-title">Viste con<br><em>clase y carácter</em></h1>
       <p class="hero-sub">Camisas premium de lino, Busa Pima y tejidos artesanales — hechas para el hombre que cuida cada detalle.</p>
       <div class="hero-btns">
@@ -89,7 +102,7 @@
     <div class="stat-sep"></div>
     <div class="stat"><strong>7</strong><span>Líneas Exclusivas</span></div>
     <div class="stat-sep"></div>
-    <div class="stat"><strong>✓</strong><span>Envío a todo el Perú</span></div>
+    <div class="stat"><strong><svg class="ico" aria-hidden="true"><use href="#i-envio"/></svg></strong><span>Envío a todo el Perú</span></div>
   </div>
 
   <!-- ── CATALOG ───────────────────────────────── -->
@@ -152,7 +165,7 @@
   <!-- ── SIZE + ADD TO CART MODAL ─────────────── -->
   <div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
     <div class="modal" id="modal" onclick="event.stopPropagation()">
-      <button class="modal-close" onclick="closeModal()">✕</button>
+      <button class="modal-close" onclick="closeModal()" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
       <div class="modal-img-wrap">
         <img src="" alt="" id="modal-img" onclick="openZoom()" />
         <button class="zoom-btn" onclick="openZoom()" aria-label="Ampliar imagen">
@@ -177,7 +190,7 @@
             <button class="size-btn" onclick="selectSize('XL')">XL</button>
             <button class="size-btn" onclick="selectSize('XXL')">XXL</button>
           </div>
-          <p class="size-guide-link" onclick="openSizeGuide()">📏 Guía de tallas</p>
+          <p class="size-guide-link" onclick="openSizeGuide()"><svg class="ico" aria-hidden="true"><use href="#i-regla"/></svg> Guía de tallas</p>
         </div>
         <button class="btn-add-cart" id="btn-add-cart" onclick="addToCart()" disabled>
           Selecciona una talla
@@ -189,16 +202,16 @@
   <!-- ── SIZE GUIDE MODAL ──────────────────────── -->
   <div class="modal-overlay" id="sg-overlay" onclick="closeSizeGuide()">
     <div class="modal modal-sg" id="sg-modal" onclick="event.stopPropagation()">
-      <button class="modal-close" onclick="closeSizeGuide()">✕</button>
+      <button class="modal-close" onclick="closeSizeGuide()" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
       <img src="/images/tabla-medidas.jpeg" alt="Guía de tallas Gantal Store" style="width:100%;border-radius:8px;display:block" />
     </div>
   </div>
 
   <!-- ── ZOOM LIGHTBOX ────────────────────────── -->
   <div class="zoom-overlay" id="zoom-overlay" onclick="closeZoom()">
-    <button class="zoom-close" onclick="closeZoom()">✕</button>
-    <div class="zoom-nav zoom-prev" onclick="event.stopPropagation();zoomNav(-1)">&#8249;</div>
-    <div class="zoom-nav zoom-next" onclick="event.stopPropagation();zoomNav(1)">&#8250;</div>
+    <button class="zoom-close" onclick="closeZoom()" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="zoom-nav zoom-prev" onclick="event.stopPropagation();zoomNav(-1)"><svg class="ico" aria-hidden="true"><use href="#i-izq"/></svg></div>
+    <div class="zoom-nav zoom-next" onclick="event.stopPropagation();zoomNav(1)"><svg class="ico" aria-hidden="true"><use href="#i-der"/></svg></div>
     <div class="zoom-img-wrap" id="zoom-img-wrap" onclick="event.stopPropagation()">
       <img src="" alt="" id="zoom-img" draggable="false" />
     </div>
@@ -210,7 +223,7 @@
   <aside class="cart-drawer" id="cart-drawer" data-paso="carrito">
     <div class="cart-header">
       <h3>Tu Pedido</h3>
-      <button onclick="closeCart()">✕</button>
+      <button onclick="closeCart()" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="cart-items" id="cart-items">
       <div class="cart-empty">
@@ -220,7 +233,7 @@
       </div>
     </div>
     <form class="order-form order-fields" id="order-form" onsubmit="submitOrder(event)">
-      <button type="button" class="order-back" onclick="setPaso('carrito')">← Volver al carrito</button>
+      <button type="button" class="order-back" onclick="setPaso('carrito')"><svg class="ico" aria-hidden="true"><use href="#i-izq"/></svg> Volver al carrito</button>
       <label>Nombre <input name="nombre" required minlength="2" maxlength="80" autocomplete="name"></label>
       <label>Celular <input name="celular" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel-national" placeholder="9XX XXX XXX"></label>
       <label>Distrito / ciudad <input name="distrito" required minlength="2" maxlength="80" autocomplete="address-level2"></label>
@@ -250,22 +263,22 @@
   <section class="features">
     <div class="features-inner">
       <div class="feature">
-        <div class="feature-icon">🧵</div>
+        <div class="feature-icon"><svg class="ico" aria-hidden="true"><use href="#i-camisa"/></svg></div>
         <h4>Calidad Premium</h4>
         <p>Telas seleccionadas: Busa Pima, Lino 100%, tejidos labrados, franela y jean.</p>
       </div>
       <div class="feature">
-        <div class="feature-icon">📦</div>
+        <div class="feature-icon"><svg class="ico" aria-hidden="true"><use href="#i-envio"/></svg></div>
         <h4>Envío a todo el Perú</h4>
         <p>Coordinamos la entrega a tu ciudad. Confirmamos por WhatsApp antes de enviar.</p>
       </div>
       <div class="feature">
-        <div class="feature-icon">💬</div>
+        <div class="feature-icon"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></div>
         <h4>Atención Personalizada</h4>
         <p>Te asesoramos para encontrar la talla perfecta y el modelo que buscas.</p>
       </div>
       <div class="feature">
-        <div class="feature-icon">🔄</div>
+        <div class="feature-icon"><svg class="ico" aria-hidden="true"><use href="#i-cambio"/></svg></div>
         <h4>Cambios Rápidos</h4>
         <p>Si la talla no es la correcta, coordinamos el cambio sin complicaciones.</p>
       </div>
@@ -301,7 +314,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2025 Gantal Store. Todos los derechos reservados.</p>
+      <p>© 2026 Gantal Store. Todos los derechos reservados.</p>
     </div>
   </footer>
 

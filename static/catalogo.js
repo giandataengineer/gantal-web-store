@@ -10,9 +10,9 @@ globalThis.WA_NUMBER = '51920994032';
 globalThis.API_PEDIDOS = false; // false: sin servidor de pedidos, el pedido va directo a WhatsApp
 
 /* ── Precios por talla (fuente: BD Supabase "Productos Carlitos")
-   Busa Pima → Camisa Sport:   S/48 (S/M/L) | S/55 (XL) | S/58 (XXL)
-   Lino      → Camisa Lino:   S/65 (S/M/L) | S/70 (XL/XXL)
-   Labradas  → Camisa Rayas:  S/50 (S/M/L) | S/56 (XL/XXL)
+   Busa Pima > Camisa Sport:   S/48 (S/M/L) | S/55 (XL) | S/58 (XXL)
+   Lino      > Camisa Lino:   S/65 (S/M/L) | S/70 (XL/XXL)
+   Labradas  > Camisa Rayas:  S/50 (S/M/L) | S/56 (XL/XXL)
 ──────────────────────────────────────────────────────────── */
 const PRICE_SPORT    = { S:48, M:48, L:48, XL:55, XXL:58 };
 const PRICE_LINO     = { S:65, M:65, L:65, XL:70, XXL:70 };
@@ -136,10 +136,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_SPORT,
     description:'Camisa Busa Pima coral — industria peruana con estilo propio. Un tono vibrante que proyecta energía, confeccionado con materiales de primera selección. Corte: Slim Fit',
     images:[
-      '/images/busa-pima/camisa coral2.jpeg',
-      '/images/busa-pima/camisa coral1.jpeg',
-      '/images/busa-pima/camisa coral3.jpeg',
-      '/images/busa-pima/camisa coral4.jpeg',
+      '/images/busa-pima/original/bp-coral.jpg',
     TABLA,
     ],
   },
@@ -170,10 +167,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_SPORT,
     description:'Camisa Busa Pima perla, confeccionada en Perú con tela de primera calidad. Un blanco cálido y refinado para ocasiones que merecen lo mejor. Corte: Slim Fit',
     images:[
-      '/images/busa-pima/camisa perla2.jpeg',
-      '/images/busa-pima/camisa perla1.jpeg',
-      '/images/busa-pima/camisa perla3.jpeg',
-      '/images/busa-pima/camisa perla4.jpeg',
+      '/images/busa-pima/original/bp-perla.jpg',
     TABLA,
     ],
   },
@@ -466,11 +460,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_LINO,
     description:'Camisa de lino 100% peruano en beige natural. El clásico que nunca pasa de moda — hecha en Perú con tela fresca y de primera calidad. Corte: Slim Fit',
     images:[
-      '/images/lino/camisa lino beige1.jpeg',
-      '/images/lino/camisa lino beige2.jpeg',
-      '/images/lino/camisa lino beige3.jpeg',
-      '/images/lino/camisa lino beige4.jpeg',
-      '/images/lino/camisa lino beige5.jpeg',
+      '/images/lino/original/lino-beige.jpg',
     TABLA,
     ],
   },
@@ -528,10 +518,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_LINO,
     description:'Camisa de lino 100% peruano en verde natural. Hecha en Perú con tela fresca de alta calidad — conecta con la naturaleza sin sacrificar el estilo. Corte: Slim Fit',
     images:[
-      '/images/lino/camisa lino verde1.jpeg',
-      '/images/lino/camisa lino verde2.jpeg',
-      '/images/lino/camisa lino verde3.jpeg',
-      '/images/lino/camisa lino verde4.jpeg',
+      '/images/lino/original/lino-verde.jpg',
     TABLA,
     ],
   },
@@ -579,10 +566,6 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_LABRADAS,
     description:'Camisa labrada artesanal en beige — elegancia peruana hecha a mano con técnicas tradicionales. Cada detalle refleja la calidad y el orgullo de la industria artesanal del Perú. Corte: Slim Fit',
     images:[
-      '/images/labradas/camisa beige labrada1.jpeg',
-      '/images/labradas/camisa beige labrada2.jpeg',
-      '/images/labradas/camisa beige labrada3.jpeg',
-      '/images/labradas/camisa beige labrada4.jpeg',
       '/images/labradas/camisa beige labrada5.jpeg',
     TABLA,
     ],
@@ -646,12 +629,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_LABRADAS,
     description:'Camisa labrada artesanal en vino — tejida a mano en Perú con técnicas tradicionales. Intensidad, elaboración y calidad peruana en cada hilo. Corte: Slim Fit',
     images:[
-      '/images/labradas/camisa vino labrada1.jpeg',
-      '/images/labradas/camisa vino labrada2.jpeg',
-      '/images/labradas/camisa vino labrada3.jpeg',
-      '/images/labradas/camisa vino labrada4.jpeg',
-      '/images/labradas/camisa vino labrada5.jpeg',
-      '/images/labradas/camisa vino labrada6.jpeg',
+      '/images/labradas/original/lab-vino.jpg',
     TABLA,
     ],
   },
@@ -682,71 +660,54 @@ globalThis.PRODUCTS = [
   {
     id:'rombo-azul-marino', name:'Camisa Labrada Micro Rombo - Azul Marino', category:'camisas-rombo',
     priceBySize: PRICE_CONSULTAR,
-    description:'Camisa labrada en color azul marino con textura de rombo pequeño, sin rayas, y bolsillo en el pecho.',
+    description:'Camisa labrada en color azul marino con textura de rombo pequeño, sin rayas ni bolsillo.',
     images:[
-      '/images/rombo/modelo/rombo-azul-marino-1.jpg',
-      '/images/rombo/modelo/rombo-azul-marino-2.jpg',
-      '/images/rombo/modelo/rombo-azul-marino-3.jpg',
-      '/images/rombo/modelo/rombo-azul-marino-4.jpg',
+      '/images/rombo/original/rombo-azul-marino.jpg',
     TABLA,
     ],
   },
   {
     id:'rombo-beige', name:'Camisa Labrada Micro Rombo - Beige', category:'camisas-rombo',
     priceBySize: PRICE_CONSULTAR,
-    description:'Camisa labrada en color beige con textura de rombo pequeño, sin rayas, y bolsillo en el pecho.',
+    description:'Camisa labrada en color beige con textura de rombo pequeño, sin rayas ni bolsillo.',
     images:[
-      '/images/rombo/modelo/rombo-beige-1.jpg',
-      '/images/rombo/modelo/rombo-beige-2.jpg',
-      '/images/rombo/modelo/rombo-beige-3.jpg',
-      '/images/rombo/modelo/rombo-beige-4.jpg',
+      '/images/rombo/original/rombo-beige.jpg',
     TABLA,
     ],
   },
   {
     id:'rombo-blanca', name:'Camisa Labrada Micro Rombo - Blanca', category:'camisas-rombo',
     priceBySize: PRICE_CONSULTAR,
-    description:'Camisa labrada en color blanca con textura de rombo pequeño, sin rayas, y bolsillo en el pecho.',
+    description:'Camisa labrada en color blanca con textura de rombo pequeño, sin rayas ni bolsillo.',
     images:[
-      '/images/rombo/modelo/rombo-blanca-1.jpg',
-      '/images/rombo/modelo/rombo-blanca-2.jpg',
-      '/images/rombo/modelo/rombo-blanca-3.jpg',
+      '/images/rombo/original/rombo-blanca.jpg',
     TABLA,
     ],
   },
   {
     id:'rombo-celeste', name:'Camisa Labrada Micro Rombo - Celeste', category:'camisas-rombo',
     priceBySize: PRICE_CONSULTAR,
-    description:'Camisa labrada en color celeste con textura de rombo pequeño, sin rayas, y bolsillo en el pecho.',
+    description:'Camisa labrada en color celeste con textura de rombo pequeño, sin rayas ni bolsillo.',
     images:[
-      '/images/rombo/modelo/rombo-celeste-1.jpg',
-      '/images/rombo/modelo/rombo-celeste-2.jpg',
-      '/images/rombo/modelo/rombo-celeste-3.jpg',
-      '/images/rombo/modelo/rombo-celeste-4.jpg',
+      '/images/rombo/original/rombo-celeste.jpg',
     TABLA,
     ],
   },
   {
     id:'rombo-palo-rosa', name:'Camisa Labrada Micro Rombo - Palo Rosa', category:'camisas-rombo',
     priceBySize: PRICE_CONSULTAR,
-    description:'Camisa labrada en color palo rosa con textura de rombo pequeño, sin rayas, y bolsillo en el pecho.',
+    description:'Camisa labrada en color palo rosa con textura de rombo pequeño, sin rayas ni bolsillo.',
     images:[
-      '/images/rombo/modelo/rombo-palo-rosa-1.jpg',
-      '/images/rombo/modelo/rombo-palo-rosa-2.jpg',
-      '/images/rombo/modelo/rombo-palo-rosa-3.jpg',
-      '/images/rombo/modelo/rombo-palo-rosa-4.jpg',
+      '/images/rombo/original/rombo-palo-rosa.jpg',
     TABLA,
     ],
   },
   {
     id:'rombo-plomo-plata', name:'Camisa Labrada Micro Rombo - Plomo Plata', category:'camisas-rombo',
     priceBySize: PRICE_CONSULTAR,
-    description:'Camisa labrada en color plomo plata con textura de rombo pequeño, sin rayas, y bolsillo en el pecho.',
+    description:'Camisa labrada en color plomo plata con textura de rombo pequeño, sin rayas ni bolsillo.',
     images:[
-      '/images/rombo/modelo/rombo-plomo-plata-1.jpg',
-      '/images/rombo/modelo/rombo-plomo-plata-2.jpg',
-      '/images/rombo/modelo/rombo-plomo-plata-3.jpg',
-      '/images/rombo/modelo/rombo-plomo-plata-4.jpg',
+      '/images/rombo/original/rombo-plomo-plata.jpg',
     TABLA,
     ],
   },
@@ -769,9 +730,6 @@ globalThis.PRODUCTS = [
     description:'Camisa a cuadros en azul marino. Versátil y cómoda, para llevar cerrada o abierta sobre un polo.',
     images:[
       '/images/cuadros/modelo/cuadros-azul-marino-3.jpg',
-      '/images/cuadros/modelo/cuadros-azul-marino-1.jpg',
-      '/images/cuadros/modelo/cuadros-azul-marino-2.jpg',
-      '/images/cuadros/modelo/cuadros-azul-marino-4.jpg',
     TABLA,
     ],
   },
@@ -780,9 +738,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_CONSULTAR,
     description:'Camisa a cuadros en blanco y negro. Versátil y cómoda, para llevar cerrada o abierta sobre un polo.',
     images:[
-      '/images/cuadros/modelo/cuadros-blanco-negro-1.jpg',
-      '/images/cuadros/modelo/cuadros-blanco-negro-2.jpg',
-      '/images/cuadros/modelo/cuadros-blanco-negro-3.jpg',
+      '/images/cuadros/original/cuadros-blanco-negro.jpg',
     TABLA,
     ],
   },
@@ -791,9 +747,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_CONSULTAR,
     description:'Camisa a cuadros en búfalo rojo. Versátil y cómoda, para llevar cerrada o abierta sobre un polo.',
     images:[
-      '/images/cuadros/modelo/cuadros-bufalo-rojo-1.jpg',
-      '/images/cuadros/modelo/cuadros-bufalo-rojo-2.jpg',
-      '/images/cuadros/modelo/cuadros-bufalo-rojo-3.jpg',
+      '/images/cuadros/original/cuadros-bufalo-rojo.jpg',
     TABLA,
     ],
   },
@@ -802,10 +756,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_CONSULTAR,
     description:'Camisa a cuadros en marino y crema. Versátil y cómoda, para llevar cerrada o abierta sobre un polo.',
     images:[
-      '/images/cuadros/modelo/cuadros-marino-crema-1.jpg',
-      '/images/cuadros/modelo/cuadros-marino-crema-2.jpg',
-      '/images/cuadros/modelo/cuadros-marino-crema-3.jpg',
-      '/images/cuadros/modelo/cuadros-marino-crema-4.jpg',
+      '/images/cuadros/original/cuadros-marino-crema.jpg',
     TABLA,
     ],
   },
@@ -814,10 +765,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_CONSULTAR,
     description:'Camisa a cuadros en marrón. Versátil y cómoda, para llevar cerrada o abierta sobre un polo.',
     images:[
-      '/images/cuadros/modelo/cuadros-marron-1.jpg',
-      '/images/cuadros/modelo/cuadros-marron-2.jpg',
-      '/images/cuadros/modelo/cuadros-marron-3.jpg',
-      '/images/cuadros/modelo/cuadros-marron-4.jpg',
+      '/images/cuadros/original/cuadros-marron.jpg',
     TABLA,
     ],
   },
@@ -826,10 +774,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_CONSULTAR,
     description:'Camisa a cuadros en naranja. Versátil y cómoda, para llevar cerrada o abierta sobre un polo.',
     images:[
-      '/images/cuadros/modelo/cuadros-naranja-1.jpg',
-      '/images/cuadros/modelo/cuadros-naranja-2.jpg',
-      '/images/cuadros/modelo/cuadros-naranja-3.jpg',
-      '/images/cuadros/modelo/cuadros-naranja-4.jpg',
+      '/images/cuadros/original/cuadros-naranja.jpg',
     TABLA,
     ],
   },
@@ -838,9 +783,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_CONSULTAR,
     description:'Camisa a cuadros en rojo. Versátil y cómoda, para llevar cerrada o abierta sobre un polo.',
     images:[
-      '/images/cuadros/modelo/cuadros-rojo-1.jpg',
-      '/images/cuadros/modelo/cuadros-rojo-3.jpg',
-      '/images/cuadros/modelo/cuadros-rojo-4.jpg',
+      '/images/cuadros/original/cuadros-rojo.jpg',
     TABLA,
     ],
   },
@@ -849,9 +792,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_CONSULTAR,
     description:'Camisa a cuadros en verde. Versátil y cómoda, para llevar cerrada o abierta sobre un polo.',
     images:[
-      '/images/cuadros/modelo/cuadros-verde-1.jpg',
-      '/images/cuadros/modelo/cuadros-verde-2.jpg',
-      '/images/cuadros/modelo/cuadros-verde-3.jpg',
+      '/images/cuadros/original/cuadros-verde.jpg',
     TABLA,
     ],
   },
@@ -990,10 +931,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_CONSULTAR,
     description:'Camisa de jean en azul índigo. Resistente y fácil de combinar para el día a día.',
     images:[
-      '/images/jean/modelo/jean-azul-indigo-1.jpg',
-      '/images/jean/modelo/jean-azul-indigo-2.jpg',
-      '/images/jean/modelo/jean-azul-indigo-3.jpg',
-      '/images/jean/modelo/jean-azul-indigo-4.jpg',
+      '/images/jean/original/jean-azul-indigo.jpg',
     TABLA,
     ],
   },
@@ -1002,10 +940,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_CONSULTAR,
     description:'Camisa de jean en azul medio. Resistente y fácil de combinar para el día a día.',
     images:[
-      '/images/jean/modelo/jean-azul-medio-1.jpg',
-      '/images/jean/modelo/jean-azul-medio-2.jpg',
-      '/images/jean/modelo/jean-azul-medio-3.jpg',
-      '/images/jean/modelo/jean-azul-medio-4.jpg',
+      '/images/jean/original/jean-azul-medio.jpg',
     TABLA,
     ],
   },
@@ -1014,9 +949,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_CONSULTAR,
     description:'Camisa de jean en azul oscuro. Resistente y fácil de combinar para el día a día.',
     images:[
-      '/images/jean/modelo/jean-azul-oscuro-1.jpg',
-      '/images/jean/modelo/jean-azul-oscuro-2.jpg',
-      '/images/jean/modelo/jean-azul-oscuro-3.jpg',
+      '/images/jean/original/jean-azul-oscuro.jpg',
     TABLA,
     ],
   },
@@ -1025,10 +958,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_CONSULTAR,
     description:'Camisa de jean en negro. Resistente y fácil de combinar para el día a día.',
     images:[
-      '/images/jean/modelo/jean-negro-1.jpg',
-      '/images/jean/modelo/jean-negro-2.jpg',
       '/images/jean/modelo/jean-negro-3.jpg',
-      '/images/jean/modelo/jean-negro-4.jpg',
     TABLA,
     ],
   },
