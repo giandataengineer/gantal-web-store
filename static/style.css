@@ -795,6 +795,9 @@ img { display: block; max-width: 100%; }
   justify-content: center;
   overflow: hidden;
   cursor: zoom-in;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 .zoom-img-wrap.zoomed { cursor: grab; }
 .zoom-img-wrap.grabbing { cursor: grabbing; }

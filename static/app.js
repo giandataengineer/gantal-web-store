@@ -432,8 +432,6 @@ function closeSizeGuide() { document.getElementById('sg-overlay').classList.remo
 let zoomScale    = 1;
 let zoomPanX     = 0;
 let zoomPanY     = 0;
-let zoomDragging = false;
-let zoomDragStart = { x:0, y:0 };
 let zoomImgIndex = 0;
 
 function openZoom() {
@@ -469,84 +467,77 @@ function _zoomLoad(src) {
 function _zoomApply() {
   const img  = document.getElementById('zoom-img');
   const wrap = document.getElementById('zoom-img-wrap');
+  // La foto se puede mover hasta sus bordes, nunca fuera de la pantalla.
+  const mx = Math.max(0, (img.offsetWidth  * zoomScale - wrap.clientWidth)  / 2);
+  const my = Math.max(0, (img.offsetHeight * zoomScale - wrap.clientHeight) / 2);
+  zoomPanX = Math.min(mx, Math.max(-mx, zoomPanX));
+  zoomPanY = Math.min(my, Math.max(-my, zoomPanY));
   img.style.transform = `translate(${zoomPanX}px, ${zoomPanY}px) scale(${zoomScale})`;
   wrap.classList.toggle('zoomed', zoomScale > 1);
 }
 
-/* Mouse wheel zoom */
+/* Acerca o aleja manteniendo fijo el punto p (medido desde el centro del visor) */
+function _zoomEn(p, escala) {
+  const s = Math.min(5, Math.max(1, escala));
+  zoomPanX = p.x - (p.x - zoomPanX) * (s / zoomScale);
+  zoomPanY = p.y - (p.y - zoomPanY) * (s / zoomScale);
+  zoomScale = s;
+  _zoomApply();
+}
+
+/* Pellizco o rueda: acercar. Arrastrar: mover. Doble toque: acercar o volver.
+   El zoom se queda donde se dejó hasta cerrar o cambiar de foto. */
 document.addEventListener('DOMContentLoaded', () => {
   const wrap = document.getElementById('zoom-img-wrap');
   if (!wrap) return;
+  const dedos = new Map();
+  let inicio = null, ultimoToque = 0;
 
-  // Scroll to zoom
+  const pos = e => {
+    const r = wrap.getBoundingClientRect();
+    return { x: e.clientX - r.left - r.width / 2, y: e.clientY - r.top - r.height / 2 };
+  };
+  const centro = d => d.length > 1 ? { x: (d[0].x + d[1].x) / 2, y: (d[0].y + d[1].y) / 2 } : d[0];
+  const largo  = d => Math.hypot(d[0].x - d[1].x, d[0].y - d[1].y);
+
   wrap.addEventListener('wheel', e => {
     e.preventDefault();
-    const delta = e.deltaY < 0 ? 0.15 : -0.15;
-    zoomScale = Math.min(4, Math.max(1, zoomScale + delta));
-    if (zoomScale === 1) { zoomPanX = 0; zoomPanY = 0; }
-    _zoomApply();
+    _zoomEn(pos(e), zoomScale * (e.deltaY < 0 ? 1.15 : 1 / 1.15));
   }, { passive: false });
 
-  // Mouse drag
-  wrap.addEventListener('mousedown', e => {
-    if (zoomScale <= 1) return;
-    zoomDragging = true;
-    zoomDragStart = { x: e.clientX - zoomPanX, y: e.clientY - zoomPanY };
+  wrap.addEventListener('pointerdown', e => {
+    wrap.setPointerCapture?.(e.pointerId);
+    dedos.set(e.pointerId, pos(e));
+    inicio = dedos.size === 1 ? pos(e) : null;
     wrap.classList.add('grabbing');
   });
-  window.addEventListener('mousemove', e => {
-    if (!zoomDragging) return;
-    zoomPanX = e.clientX - zoomDragStart.x;
-    zoomPanY = e.clientY - zoomDragStart.y;
-    _zoomApply();
-  });
-  window.addEventListener('mouseup', () => {
-    zoomDragging = false;
-    document.getElementById('zoom-img-wrap')?.classList.remove('grabbing');
+
+  wrap.addEventListener('pointermove', e => {
+    if (!dedos.has(e.pointerId)) return;
+    const antes = [...dedos.values()];
+    dedos.set(e.pointerId, pos(e));
+    const ahora = [...dedos.values()];
+    zoomPanX += centro(ahora).x - centro(antes).x;
+    zoomPanY += centro(ahora).y - centro(antes).y;
+    const factor = ahora.length > 1 && largo(antes) ? largo(ahora) / largo(antes) : 1;
+    _zoomEn(centro(ahora), zoomScale * factor);
   });
 
-  // Touch pinch-to-zoom
-  let lastDist = 0;
-  let lastTouchPan = null;
-  wrap.addEventListener('touchstart', e => {
-    if (e.touches.length === 2) {
-      const dx = e.touches[0].clientX - e.touches[1].clientX;
-      const dy = e.touches[0].clientY - e.touches[1].clientY;
-      lastDist = Math.hypot(dx, dy);
-    } else if (e.touches.length === 1 && zoomScale > 1) {
-      lastTouchPan = { x: e.touches[0].clientX - zoomPanX, y: e.touches[0].clientY - zoomPanY };
-    }
-  }, { passive: true });
-  wrap.addEventListener('touchmove', e => {
-    if (e.touches.length === 2) {
-      e.preventDefault();
-      const dx = e.touches[0].clientX - e.touches[1].clientX;
-      const dy = e.touches[0].clientY - e.touches[1].clientY;
-      const dist = Math.hypot(dx, dy);
-      const ratio = dist / lastDist;
-      zoomScale = Math.min(4, Math.max(1, zoomScale * ratio));
-      lastDist = dist;
-      if (zoomScale === 1) { zoomPanX = 0; zoomPanY = 0; }
-      _zoomApply();
-    } else if (e.touches.length === 1 && zoomScale > 1 && lastTouchPan) {
-      e.preventDefault();
-      zoomPanX = e.touches[0].clientX - lastTouchPan.x;
-      zoomPanY = e.touches[0].clientY - lastTouchPan.y;
-      _zoomApply();
-    }
-  }, { passive: false });
-  wrap.addEventListener('touchend', () => { lastTouchPan = null; });
-
-  // Click to toggle zoom 1x / 2x
-  wrap.addEventListener('click', e => {
-    if (zoomDragging) return;
-    if (zoomScale === 1) {
-      zoomScale = 2;
-    } else {
-      zoomScale = 1; zoomPanX = 0; zoomPanY = 0;
-    }
-    _zoomApply();
-  });
+  const soltar = e => {
+    if (!dedos.delete(e.pointerId)) return;
+    if (!dedos.size) wrap.classList.remove('grabbing');
+    if (e.type !== 'pointerup' || !inicio || dedos.size) return;
+    const p = pos(e);
+    const fueToque = Math.hypot(p.x - inicio.x, p.y - inicio.y) < 10;
+    inicio = null;
+    if (!fueToque) return;
+    if (e.timeStamp - ultimoToque < 300) {
+      _zoomEn(p, zoomScale > 1 ? 1 : 2.5);
+      ultimoToque = 0;
+    } else ultimoToque = e.timeStamp;
+  };
+  wrap.addEventListener('pointerup', soltar);
+  wrap.addEventListener('pointercancel', soltar);
 
   // Keyboard ESC
   document.addEventListener('keydown', e => {
