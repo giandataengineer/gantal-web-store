@@ -40,6 +40,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_SPORT,
     description:'Camisa Busa Pima azul acero, confeccionada con orgullo en Perú. Tela suave al tacto, fresca y duradera — hecha por manos peruanas para el hombre que exige calidad. Corte: Slim Fit',
     images:[
+      '/images/busa-pima/modelo/bp-azul-acero-5.jpg',
       '/images/busa-pima/original/bp-azul-acero.jpg',
     TABLA,
     ],
@@ -49,6 +50,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_SPORT,
     description:'Camisa Busa Pima azul jean — industria peruana en su máxima expresión. Tela de primera calidad, ideal para el día a día con estilo. Corte: Slim Fit',
     images:[
+      '/images/busa-pima/modelo/bp-azul-jean-1.jpg',
       '/images/busa-pima/camisa azul jean2.jpeg',
       '/images/busa-pima/camisa azul jean4.jpeg',
     TABLA,
@@ -68,6 +70,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_SPORT,
     description:'Camisa Busa Pima azul tornasol con destellos únicos — 100% industria peruana. Confeccionada con los mejores materiales para un look que realmente impresiona. Corte: Slim Fit',
     images:[
+      '/images/busa-pima/modelo/bp-azul-tornasol-1.jpg',
       '/images/busa-pima/original/bp-azul-tornasol.jpg',
     TABLA,
     ],
@@ -77,6 +80,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_SPORT,
     description:'Camisa Busa Pima azulino, elaborada en Perú con tela premium de la más alta calidad. Frescura y estilo peruano en cada detalle. Corte: Slim Fit',
     images:[
+      '/images/busa-pima/modelo/bp-azulino-1.jpg',
       '/images/busa-pima/original/bp-azulino.jpg',
     TABLA,
     ],
@@ -86,6 +90,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_SPORT,
     description:'Camisa Busa Pima beige, confeccionada en Perú con tela de primer nivel. Un tono atemporal que combina con todo, hecha para durar. Corte: Slim Fit',
     images:[
+      '/images/busa-pima/modelo/bp-beige-1.jpg',
       '/images/busa-pima/camisa beige2.jpeg',
       '/images/busa-pima/camisa beige3.jpeg',
       '/images/busa-pima/camisa beige4.jpeg',
@@ -97,6 +102,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_SPORT,
     description:'La clásica camisa blanca Busa Pima — fabricada en Perú con los más altos estándares de calidad. Indispensable, versátil y de confección peruana impecable. Corte: Slim Fit',
     images:[
+      '/images/busa-pima/modelo/bp-blanca-4.jpg',
       '/images/busa-pima/original/bp-blanca.jpg',
     TABLA,
     ],
@@ -106,6 +112,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_SPORT,
     description:'Camisa Busa Pima celeste, hecha en Perú con tela premium suave al tacto. Fresca, luminosa y de calidad garantizada para el clima peruano. Corte: Slim Fit',
     images:[
+      '/images/busa-pima/modelo/bp-celeste-1.jpg',
       '/images/busa-pima/original/bp-celeste.jpg',
     TABLA,
     ],
@@ -124,6 +131,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_SPORT,
     description:'Camisa Busa Pima lila, elaborada en Perú con tela de la mejor calidad. Un tono sofisticado que marca tendencia — diseñada para el hombre de gusto. Corte: Slim Fit',
     images:[
+      '/images/busa-pima/modelo/bp-lila-1.jpg',
       '/images/busa-pima/original/bp-lila.jpg',
     TABLA,
     ],
@@ -133,6 +141,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_SPORT,
     description:'Camisa Busa Pima negra — fabricada en Perú con materiales premium. Elegante, versátil e infalible. La base perfecta de cualquier armario masculino. Corte: Slim Fit',
     images:[
+      '/images/busa-pima/modelo/bp-negra-3.jpg',
       '/images/busa-pima/original/bp-negra.jpg',
     TABLA,
     ],
@@ -151,6 +160,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_SPORT,
     description:'Camisa Busa Pima plomo — hecha en Perú con los más altos estándares de calidad. Un gris equilibrado y sobrio, ideal para looks formales y casuales. Corte: Slim Fit',
     images:[
+      '/images/busa-pima/modelo/bp-ploma-1.jpg',
       '/images/busa-pima/camisa ploma2.jpeg',
       '/images/busa-pima/camisa ploma1.jpeg',
       '/images/busa-pima/camisa ploma3.jpeg',
@@ -163,6 +173,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_SPORT,
     description:'Camisa Busa Pima plomo plata con efecto metalizado — industria peruana premium. Confeccionada con tela de primera selección para un look que distingue. Corte: Slim Fit',
     images:[
+      '/images/busa-pima/modelo/bp-plomo-plata-1.jpg',
       '/images/busa-pima/original/bp-plomo-plata.jpg',
     TABLA,
     ],
@@ -199,6 +210,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_SPORT,
     description:'Camisa Busa Pima verde fox, confeccionada en Perú con materiales de primera calidad. Un tono terroso con carácter — para el hombre que marca su propio estilo. Corte: Slim Fit',
     images:[
+      '/images/busa-pima/modelo/bp-verde-fox-1.jpg',
       '/images/busa-pima/camisa verde fox2.jpeg',
       '/images/busa-pima/camisa verde fox1.jpeg',
       '/images/busa-pima/camisa verde fox3.jpeg',
@@ -220,6 +232,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_SPORT,
     description:'Camisa Busa Pima vino tornasol con destellos únicos — industria peruana en su máxima expresión. Elegancia y distinción confeccionadas con los mejores materiales. Corte: Slim Fit',
     images:[
+      '/images/busa-pima/modelo/bp-vino-tornasol-4.jpg',
       '/images/busa-pima/original/bp-vino-tornasol.jpg',
     TABLA,
     ],
@@ -238,6 +251,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_SPORT,
     description:'Camisa Busa Pima agua marina, confeccionada en Perú con tela suave al tacto, fresca y duradera. Corte: Slim Fit',
     images:[
+      '/images/busa-pima/modelo/bp-agua-marina-2.jpg',
       '/images/busa-pima/original/bp-agua-marina.jpg',
     TABLA,
     ],
@@ -257,6 +271,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_SPORT,
     description:'Camisa Busa Pima azul noche tornasol, confeccionada en Perú con tela suave al tacto, fresca y duradera. Corte: Slim Fit',
     images:[
+      '/images/busa-pima/modelo/bp-azul-noche-tornasol-5.jpg',
       '/images/busa-pima/original/bp-azul-noche-tornasol.jpg',
     TABLA,
     ],
@@ -305,6 +320,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_SPORT,
     description:'Camisa Busa Pima melange claro, confeccionada en Perú con tela suave al tacto, fresca y duradera. Corte: Slim Fit',
     images:[
+      '/images/busa-pima/modelo/bp-melange-claro-3.jpg',
       '/images/busa-pima/original/bp-melange-claro.jpg',
     TABLA,
     ],
@@ -345,6 +361,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_SPORT,
     description:'Camisa Busa Pima uva, confeccionada en Perú con tela suave al tacto, fresca y duradera. Corte: Slim Fit',
     images:[
+      '/images/busa-pima/modelo/bp-uva-5.jpg',
       '/images/busa-pima/original/bp-uva.jpg',
     TABLA,
     ],
@@ -374,6 +391,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_LINO,
     description:'Camisa de lino 100% peruano en azul acero. Transpirable, fresca y sofisticada — hecha con orgullo en Perú para el hombre que valora la calidad. Corte: Slim Fit',
     images:[
+      '/images/lino/modelo/lino-azul-acero-1.jpg',
       '/images/lino/original/lino-azul-acero.jpg',
     TABLA,
     ],
@@ -415,6 +433,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_LINO,
     description:'Camisa de lino 100% peruano en celeste. Ligereza y estilo peruano para días soleados — tejido fresco de la más alta calidad. Corte: Slim Fit',
     images:[
+      '/images/lino/modelo/lino-celeste-5.jpg',
       '/images/lino/original/lino-celeste.jpg',
     TABLA,
     ],
@@ -424,6 +443,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_LINO,
     description:'Camisa de lino 100% peruano negra. Elegancia minimalista en su máxima expresión — industria peruana con acabados impecables. Corte: Slim Fit',
     images:[
+      '/images/lino/modelo/lino-negro-5.jpg',
       '/images/lino/original/lino-negro.jpg',
     TABLA,
     ],
@@ -433,6 +453,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_LINO,
     description:'Camisa de lino 100% peruano en perla. Cálida, refinada y confeccionada en Perú con materiales de primera selección — para momentos que exigen distinción. Corte: Slim Fit',
     images:[
+      '/images/lino/modelo/lino-perla-1.jpg',
       '/images/lino/camisa lino perla1.jpeg',
       '/images/lino/camisa lino perla3.jpeg',
     TABLA,
@@ -443,6 +464,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_LINO,
     description:'Camisa de lino 100% peruano en verde natural. Hecha en Perú con tela fresca de alta calidad — conecta con la naturaleza sin sacrificar el estilo. Corte: Slim Fit',
     images:[
+      '/images/lino/modelo/lino-verde-1.jpg',
       '/images/lino/original/lino-verde.jpg',
     TABLA,
     ],
@@ -452,6 +474,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_LINO,
     description:'Camisa de lino 100% peruano en vino. Sofisticación y carácter peruano en cada detalle — confeccionada con los mejores materiales de la industria nacional. Corte: Slim Fit',
     images:[
+      '/images/lino/modelo/lino-vino-1.jpg',
       '/images/lino/original/lino-vino.jpg',
     TABLA,
     ],
@@ -552,6 +575,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_CONSULTAR,
     description:'Camisa Busa Pima lila de rayas muy finas (2 mil rayas). De cerca se aprecia el rayado; de lejos se ve sobria y elegante.',
     images:[
+      '/images/labradas/modelo/rayas-lila-3.jpg',
       '/images/labradas/original/rayas-lila.jpg',
     TABLA,
     ],
@@ -836,6 +860,7 @@ globalThis.PRODUCTS = [
     priceBySize: PRICE_CONSULTAR,
     description:'Camisa de jean en azul oscuro. Resistente y fácil de combinar para el día a día.',
     images:[
+      '/images/jean/modelo/jean-azul-oscuro-1.jpg',
       '/images/jean/original/jean-azul-oscuro.jpg',
     TABLA,
     ],
