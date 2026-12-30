@@ -1478,3 +1478,20 @@ img { display: block; max-width: 100%; }
   padding: 4px 10px;
   border-radius: 4px;
 }
+
+/* ── Contacto ─────────────────────────────────────────── */
+.contacto { max-width: 690px; margin: 0 auto; padding: 72px 20px; text-align: center; scroll-margin-top: 72px; }
+.contacto-eyebrow { font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: var(--text2); }
+.contacto h2 { font-size: clamp(2.1rem, 8vw, 3.4rem); font-weight: 700; letter-spacing: -.04em; text-transform: uppercase; margin: 10px 0 6px; }
+.contacto-sub, .contacto-nota { color: var(--text2); }
+.contacto-form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 36px; text-align: left; }
+.contacto-form .ancho { grid-column: 1 / -1; }
+.contacto-form label { display: flex; flex-direction: column; gap: 8px; font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.contacto-form input, .contacto-form textarea { width: 100%; min-width: 0; padding: 14px; font-family: inherit; font-size: 16px; font-weight: 400; color: var(--text); background: transparent; border: 1px solid var(--border); }
+.contacto-form textarea { resize: vertical; }
+.contacto-form input:focus, .contacto-form textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.contacto-form button { padding: 17px; font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--bg); background: var(--text); border: 0; cursor: pointer; }
+.contacto-nota { font-size: .8rem; text-align: center; }
+@media (max-width: 560px) { .contacto-form { grid-template-columns: 1fr; } }
+/* Con "Contacto" el menú no entraba entre 961 y 1100 px */
+@media (max-width: 1100px) { .nav-links { gap: 10px; } .nav-link { letter-spacing: .8px; } }

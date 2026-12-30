@@ -48,6 +48,7 @@
         <a href="#" onclick="filterCategory('camisas-cuadros')" class="nav-link" data-cat="camisas-cuadros">Cuadros</a>
         <a href="#" onclick="filterCategory('camisas-franela')" class="nav-link" data-cat="camisas-franela">Franela</a>
         <a href="#" onclick="filterCategory('camisas-jean')" class="nav-link" data-cat="camisas-jean">Jean</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
       </nav>
       <div class="nav-right">
         <a href="https://wa.me/51920994032" target="_blank" class="wa-nav-btn" aria-label="WhatsApp">
@@ -75,6 +76,7 @@
     <a href="#" onclick="filterCategory('camisas-cuadros'); closeMobileMenu()" class="mob-link">Cuadros</a>
     <a href="#" onclick="filterCategory('camisas-franela'); closeMobileMenu()" class="mob-link">Franela a Cuadros</a>
     <a href="#" onclick="filterCategory('camisas-jean'); closeMobileMenu()" class="mob-link">Jean</a>
+    <a href="#contacto" onclick="closeMobileMenu()" class="mob-link">Contacto</a>
   </div>
 
   <!-- ── HERO ──────────────────────────────────── -->
@@ -283,6 +285,21 @@
         <p>Si la talla no es la correcta, coordinamos el cambio sin complicaciones.</p>
       </div>
     </div>
+  </section>
+
+  <!-- ── CONTACTO ──────────────────────────────── -->
+  <section class="contacto" id="contacto" aria-labelledby="contacto-titulo">
+    <p class="contacto-eyebrow">Gantal Store</p>
+    <h2 id="contacto-titulo">Contáctanos.</h2>
+    <p class="contacto-sub">¿Tienes alguna consulta? Escríbenos.</p>
+    <form class="contacto-form" onsubmit="enviarContacto(event)">
+      <label>Nombre <input name="nombre" required maxlength="80" autocomplete="name" placeholder="Tu nombre"></label>
+      <label>Correo <input name="correo" type="email" maxlength="120" autocomplete="email" placeholder="tu@email.com"></label>
+      <label class="ancho">Teléfono <input name="telefono" type="tel" inputmode="tel" maxlength="20" autocomplete="tel-national" placeholder="Tu número de contacto"></label>
+      <label class="ancho">Mensaje <textarea name="mensaje" rows="5" required maxlength="600" placeholder="Escribe tu mensaje..."></textarea></label>
+      <button class="ancho" type="submit">Enviar mensaje</button>
+      <p class="contacto-nota ancho">Se abre WhatsApp con tu mensaje listo para enviar.</p>
+    </form>
   </section>
 
   <!-- ── FOOTER ────────────────────────────────── -->

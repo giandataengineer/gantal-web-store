@@ -306,6 +306,15 @@ function closeCart() {
 /* ── Pedido: carrito, datos y WhatsApp ─────────────────── */
 const waUrl = texto => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(texto)}`;
 
+function enviarContacto(e) {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target));
+  const lineas = [`¡Hola, Gantal Store! Soy ${f.nombre.trim()}.`, f.mensaje.trim()];
+  if (f.telefono.trim()) lineas.push(`Teléfono: ${f.telefono.trim()}`);
+  if (f.correo.trim()) lineas.push(`Correo: ${f.correo.trim()}`);
+  window.open(waUrl(lineas.join('\n')), '_blank');
+}
+
 function setPaso(paso) { document.getElementById('cart-drawer').dataset.paso = paso; }
 
 function startCheckout() {
